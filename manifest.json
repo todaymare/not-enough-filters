@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Not Enough Filters",
+  "version": "1.0",
+  "description": "Add regex filters to any page",
+  "permissions": ["storage"],
+  "host_permissions": ["*://*.x.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.x.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

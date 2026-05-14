@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Not Enough Filters</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 320px; font-family: system-ui, -apple-system, sans-serif; font-size: 14px; padding: 12px; }
+    h1 { font-size: 16px; margin-bottom: 12px; }
+    .add-row { display: flex; gap: 6px; margin-bottom: 12px; }
+    .add-row input { flex: 1; padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px; font-family: monospace; font-size: 13px; }
+    .add-row button { padding: 6px 12px; border: 1px solid #ccc; border-radius: 4px; background: #f5f5f5; cursor: pointer; }
+    .add-row button:hover { background: #e5e5e5; }
+    .filter-list { list-style: none; }
+    .filter-item { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; margin-bottom: 4px; background: #fafafa; border: 1px solid #eee; border-radius: 4px; font-family: monospace; font-size: 13px; word-break: break-all; }
+    .filter-item .remove { background: none; border: none; color: #999; cursor: pointer; font-size: 16px; padding: 0 4px; flex-shrink: 0; }
+    .filter-item .remove:hover { color: #d32f2f; }
+    .empty { color: #999; text-align: center; padding: 20px 0; }
+    .error { color: #d32f2f; font-size: 12px; margin-top: -8px; margin-bottom: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <h1>Not Enough Filters</h1>
+  <div class="add-row">
+    <input type="text" id="filterInput" placeholder="Enter regex..." autofocus />
+    <button id="addBtn">Add</button>
+  </div>
+  <div class="error" id="errorMsg">Invalid regex</div>
+  <ul class="filter-list" id="filterList"></ul>
+  <p class="empty" id="emptyMsg">No filters yet</p>
+  <script src="popup.js"></script>
+</body>
+</html>
